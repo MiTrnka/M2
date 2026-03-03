@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:components="clr-namespace:kCollectMobileClient.Views.Components"
+             x:DataType="{x:Type components:BusyIndicatorBar}"
+             x:Class="kCollectMobileClient.Views.Components.BusyIndicatorBar"
+             x:Name="this" 
+             IsVisible="{Binding Source={RelativeSource Self}, Path=IsShowing}"
+             Visual="Material"
+             TranslationY="{Binding Source={RelativeSource Self}, Path=RequestedBarHeight}"
+             VerticalOptions="End"
+             HeightRequest="{Binding Source={RelativeSource Self}, Path=RequestedBarHeight}">
+    <ContentView.Content>
+        <StackLayout BindingContext="{x:Reference this}" x:Name="progressBar" BackgroundColor="{StaticResource BusyIndicatorBarBackground}" IsVisible="{Binding IsShowing}" Orientation="Horizontal">
+            <ActivityIndicator Color="{StaticResource Secondary}" IsRunning="True" HeightRequest="30" VerticalOptions="Center" />
+            <Label HorizontalOptions="CenterAndExpand" Text="{Binding BusyText}" VerticalOptions="Center"/>
+        </StackLayout>
+    </ContentView.Content>
+</ContentView>

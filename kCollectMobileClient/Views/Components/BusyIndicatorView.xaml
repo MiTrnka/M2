@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:components="clr-namespace:kCollectMobileClient.Views.Components"
+             x:DataType="{x:Type components:BusyIndicatorView}"
+             x:Class="kCollectMobileClient.Views.Components.BusyIndicatorView"
+             x:Name="this" 
+             IsVisible="{Binding Source={RelativeSource Self}, Path=IsBusy}"
+             Visual="Material">
+    <ContentView.Content>
+        <Grid BindingContext="{x:Reference this}" BackgroundColor="Transparent" MaximumHeightRequest="1" MaximumWidthRequest="1">
+            <Grid IsVisible="{Binding IsShowing}" Opacity="0.5" BackgroundColor="Black"/>
+            <Frame CornerRadius="15" StyleClass="ThemeBackground" Opacity="1" IsVisible="{Binding IsShowing}" HorizontalOptions="Center" VerticalOptions="Center">
+                <Grid VerticalOptions="FillAndExpand" HorizontalOptions="FillAndExpand" WidthRequest="150" HeightRequest="150">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="50"/>
+                    </Grid.RowDefinitions>
+                    <ActivityIndicator Grid.Row="0" BackgroundColor="Transparent" IsRunning="{Binding IsBusy}" HorizontalOptions="Center" VerticalOptions="Center" Color="{StaticResource Secondary}" />
+                    <Label Grid.Row="1" HorizontalOptions="CenterAndExpand" HorizontalTextAlignment="Center" Text="{Binding BusyText}" LineBreakMode="WordWrap" />
+                </Grid>
+            </Frame>
+        </Grid>
+        <!--<Grid BindingContext="{x:Reference this}" BackgroundColor="Transparent">
+            <Grid IsVisible="{Binding IsShowing}" Opacity="0.5" BackgroundColor="Black"/>
+            <Border StyleClass="ThemeBackground" Opacity="1" IsVisible="{Binding IsShowing}" HorizontalOptions="Center" VerticalOptions="Center">
+                <Grid HeightRequest="150" WidthRequest="150">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="50"/>
+                    </Grid.RowDefinitions>
+                    <ActivityIndicator Grid.Row="0" BackgroundColor="Transparent" IsRunning="{Binding IsBusy}" HorizontalOptions="Center" VerticalOptions="Center" Color="{StaticResource Secondary}" />
+                    <Label Grid.Row="1" HorizontalOptions="Center" HorizontalTextAlignment="Center" Text="{Binding BusyText}" LineBreakMode="WordWrap" />
+                </Grid>
+            </Border>
+        </Grid>-->
+    </ContentView.Content>
+</ContentView>

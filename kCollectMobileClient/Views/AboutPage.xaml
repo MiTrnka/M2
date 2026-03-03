@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:kCollectMobileClient.ViewModels"
+             xmlns:components="clr-namespace:kCollectMobileClient.Views.Components"
+             xmlns:resources="clr-namespace:kCollectMobileClient.Resources.Translations" 
+             x:Class="kCollectMobileClient.Views.AboutPage"
+             x:DataType="viewModels:AboutViewModel"
+             Visual="Material"
+             Title="{Binding LocalizationManager[Views_About_Title_Label]}">
+    <ContentPage.Content>
+        <Grid>
+            <StackLayout StyleClass="WithPadding">
+                <StackLayout Orientation="Horizontal">
+                    <Label Text="{Binding LocalizationManager[Views_About_Version_Label]}"/>
+                    <Label Text="{Binding Version}"/>
+                </StackLayout>
+            </StackLayout>
+            <components:BusyIndicatorBar IsBusy="{Binding IsBusy}" BusyText="{Binding BusyText}"/>
+        </Grid>
+    </ContentPage.Content>
+</ContentPage>

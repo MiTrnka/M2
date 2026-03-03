@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="kCollectMobileClient.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewModels="clr-namespace:kCollectMobileClient.ViewModels"
+    xmlns:common="clr-namespace:kCollectMobileClient.Common"
+    xmlns:components="clr-namespace:kCollectMobileClient.Views.Components"
+    xmlns:resources="clr-namespace:kCollectMobileClient.Resources.Translations" 
+    xmlns:views="clr-namespace:kCollectMobileClient.Views"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    x:DataType="viewModels:AppShellViewModel"
+    FlyoutBackgroundColor="{AppThemeBinding Light={StaticResource BackgroundColorLight}, Dark={StaticResource BackgroundColorDark}}">
+
+    <Shell.FlyoutHeader>
+        <StackLayout Orientation="Horizontal" StyleClass="ThemeBackground" BackgroundColor="LightGray">
+            <Image Source="kcollect_icon"
+                   HeightRequest="85"
+                   WidthRequest="85"
+                   Margin="15"/>
+            <StackLayout StyleClass="ThemeBackground" BackgroundColor="LightGray" Margin="0,15" Spacing="8">
+                <Label Text="{Binding UserLoginData.TenantName}"/>
+                <Label Text="{Binding UserLoginData.FullName}"/>
+                <Grid ColumnDefinitions="15, Auto" RowDefinitions="22,22" ColumnSpacing="10" BackgroundColor="LightGray">
+                    <Grid Grid.Column="0" BackgroundColor="LightGray">
+                        <Image Source="signalr_disconnected" HeightRequest="15" WidthRequest="15" BackgroundColor="LightGray">
+                            <Image.Behaviors>
+                                <toolkit:IconTintColorBehavior TintColor="Gray" />
+                            </Image.Behaviors>
+                        </Image>
+                    </Grid>
+                    <Grid Grid.Column="0" IsVisible="{Binding UserSettings.SignalRHubConnection}" BackgroundColor="LightGray">
+                        <Image Source="signalr_disconnected" HeightRequest="15" WidthRequest="15" BackgroundColor="LightGray">
+                            <Image.Behaviors>
+                                <toolkit:IconTintColorBehavior TintColor="Red" />
+                            </Image.Behaviors>
+                        </Image>
+                        <Image Source="signalr_connected" HeightRequest="15" WidthRequest="15" IsVisible="{Binding IsSignalRConnected}" BackgroundColor="LightGray">
+                            <Image.Behaviors>
+                                <toolkit:IconTintColorBehavior TintColor="LawnGreen" />
+                            </Image.Behaviors>
+                        </Image>
+                    </Grid>
+                    <components:SignalRNotificationText Grid.Column="1" Grid.RowSpan="2" BackgroundColor="LightGray" />
+                </Grid>
+            </StackLayout>
+        </StackLayout>
+    </Shell.FlyoutHeader>
+
+    <FlyoutItem Title="Login"
+                Route="{x:Static common:NavigationKeys.Login}"
+                FlyoutItemIsVisible="False">
+        <ShellContent ContentTemplate="{DataTemplate views:LoginPage}"/>
+    </FlyoutItem>
+
+    <FlyoutItem Title="{Binding ActualProcessNameProvider.ProcessName, Mode=OneWay}"
+                Icon="briefcase">
+        <ShellContent Route="{x:Static common:NavigationKeys.ProcessesList}"
+                      ContentTemplate="{DataTemplate views:ProcessesListPage}">
+            <ShellContent Route="{x:Static common:NavigationKeys.Process}"
+                          ContentTemplate="{DataTemplate views:ProcessPage}"/>
+        </ShellContent>
+    </FlyoutItem>
+
+
+    <MenuItem Text="{Binding LocalizationManager[Views_Menu_Item_Import], Mode=OneWay}"
+              IconImageSource="cloud_download"
+              Command="{Binding ImportCommand}"/>
+
+    <MenuItem Text="{Binding LocalizationManager[Views_Menu_Item_Export], Mode=OneWay}"
+              IconImageSource="cloud_upload"
+              Command="{Binding ExportCommand}"/>
+
+
+    <FlyoutItem Title="{Binding LocalizationManager[Views_Menu_Item_Settings], Mode=OneWay}"
+                Icon="cog">
+        <ShellContent Route="{x:Static common:NavigationKeys.Settings}"
+                      ContentTemplate="{DataTemplate views:SettingsPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="{Binding LocalizationManager[Views_Menu_Item_Feedback], Mode=OneWay}"
+                Icon="comment_text">
+        <ShellContent Route="{x:Static common:NavigationKeys.Feedback}"
+                      ContentTemplate="{DataTemplate views:FeedbackPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="{Binding LocalizationManager[Views_Menu_Item_About], Mode=OneWay}"
+                Icon="information">
+        <ShellContent Route="{x:Static common:NavigationKeys.About}"
+                      ContentTemplate="{DataTemplate views:AboutPage}" />
+    </FlyoutItem>
+
+    <MenuItem Text="{Binding LocalizationManager[Views_Menu_Item_Help], Mode=OneWay}"
+              IconImageSource="help_circle"
+              Command="{Binding HelpCommand}"/>
+
+    <MenuItem Text="{Binding LocalizationManager[Views_Menu_Item_Logout], Mode=OneWay}"
+              IconImageSource="logout"
+              Command="{Binding LogoutCommand}"/>
+
+</Shell>

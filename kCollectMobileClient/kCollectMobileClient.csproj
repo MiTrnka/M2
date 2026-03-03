@@ -1,0 +1,274 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFrameworks>net10.0-android</TargetFrameworks>
+		<!-- Uncomment to also build the tizen app. You will need to install tizen by following this: https://github.com/Samsung/Tizen.NET -->
+		<!-- <TargetFrameworks>$(TargetFrameworks);net10.0-tizen</TargetFrameworks> -->
+		<OutputType>Exe</OutputType>
+		<RootNamespace>kCollectMobileClient</RootNamespace>
+		<UseMaui>true</UseMaui>
+		<SingleProject>true</SingleProject>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+
+		<!-- Display name -->
+		<ApplicationTitle>kCollectMobileClient</ApplicationTitle>
+
+		<!-- App Identifier -->
+		<ApplicationId>cz.kodys.kcollectmobileclient</ApplicationId>
+		<ApplicationIdGuid>7a784660-c3af-4c53-b606-a5b003075486</ApplicationIdGuid>
+
+		<!-- Versions -->
+		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+		<ApplicationVersion>1</ApplicationVersion>
+
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">11.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">24.0</SupportedOSPlatformVersion>
+		<Authors>$(ApplicationId)</Authors>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Content Include="..\..\k.Collect.Docs\**\*.md">
+			<Link>%(RecursiveDir)%(Filename)%(Extension)</Link>
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net10.0-android|AnyCPU'">
+	  <EnableLLVM>False</EnableLLVM>
+	  <ApplicationId>cz.kodys.kcollect</ApplicationId>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+		<_MauiForceXamlCForDebug>true</_MauiForceXamlCForDebug>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net10.0-android|AnyCPU'">
+	  <EnableLLVM>True</EnableLLVM>
+	  <RunAOTCompilation>True</RunAOTCompilation>
+	  <ApplicationId>cz.kodys.kcollect</ApplicationId>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="$(TargetFramework.Contains('-android')) and '$(Configuration)' == 'Release'">
+		<AndroidKeyStore>True</AndroidKeyStore>
+		<AndroidSigningKeyStore>filename.keystore</AndroidSigningKeyStore>
+		<AndroidSigningStorePass>filename.keystore password</AndroidSigningStorePass>
+		<AndroidSigningKeyAlias>keystore.alias</AndroidSigningKeyAlias>
+		<AndroidSigningKeyPass>keystore.alias password</AndroidSigningKeyPass>
+	</PropertyGroup>
+
+	<!-- Android -->
+	<ItemGroup Condition="$(TargetFramework.StartsWith('net10.0-android')) != true">
+		<Compile Remove="**\*.Android.cs" />
+		<None Include="**\*.Android.cs" Exclude="$(DefaultItemExcludes);$(DefaultExcludesInProjectFolder)" />
+		<Compile Remove="**\Android\**\*.cs" />
+		<None Include="**\Android\**\*.cs" Exclude="$(DefaultItemExcludes);$(DefaultExcludesInProjectFolder)" />
+	</ItemGroup>
+
+	<ItemGroup Condition="'$(TargetFramework)' == 'net10.0-android'">
+		<PackageReference Include="Xamarin.AndroidX.Fragment.Ktx">
+			<Version>1.8.9.1</Version>
+		</PackageReference>
+		<!-- Exclude JVM variant to avoid duplicate androidx.compose.runtime.Stable class with the Android variant -->
+		<PackageReference Include="Xamarin.AndroidX.Compose.Runtime.Annotation.Jvm" Version="1.10.0.1" ExcludeAssets="all" />
+	</ItemGroup>
+
+	<!-- iOS -->
+	<ItemGroup Condition="$(TargetFramework.StartsWith('net10.0-ios')) != true">
+		<Compile Remove="**\*.iOS.cs" />
+		<None Include="**\*.iOS.cs" Exclude="$(DefaultItemExcludes);$(DefaultExcludesInProjectFolder)" />
+		<Compile Remove="**\iOS\**\*.cs" />
+		<None Include="**\iOS\**\*.cs" Exclude="$(DefaultItemExcludes);$(DefaultExcludesInProjectFolder)" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- App Icon -->
+		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#3F51B5" />
+
+		<!-- Splash Screen -->
+		<MauiSplashScreen Include="Resources\Splash\splash.svg" BaseSize="128,128" />
+
+		<!-- Images -->
+		<MauiImage Include="Resources\Images\*" BaseSize="128,128" />
+
+		<!-- Custom Fonts -->
+		<MauiFont Include="Resources\Fonts\*" />
+
+		<!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
+		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <EmbeddedResource Remove="Resources\Translations.resx" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Remove="appsettings.json" />
+	  <None Remove="Platforms\Android\Resources\values-night\colors.xml" />
+	  <None Remove="Platforms\Android\Resources\values-night\styles.xml" />
+	  <None Remove="Platforms\Android\Resources\values\styles.xml" />
+	  <None Remove="Platforms\Android\Resources\xml\network_security_config.xml" />
+	  <None Remove="Resources\Images\book_open_blank_variant.svg" />
+	  <None Remove="Resources\Images\briefcase.svg" />
+	  <None Remove="Resources\Images\cloud_download.svg" />
+	  <None Remove="Resources\Images\cloud_upload.svg" />
+	  <None Remove="Resources\Images\cog.svg" />
+	  <None Remove="Resources\Images\comment_text.svg" />
+	  <None Remove="Resources\Images\delete.svg" />
+	  <None Remove="Resources\Images\expand_down.svg" />
+	  <None Remove="Resources\Images\expand_up.svg" />
+	  <None Remove="Resources\Images\eye_off_outline.svg" />
+	  <None Remove="Resources\Images\eye_outline.svg" />
+	  <None Remove="Resources\Images\flag_cs.svg" />
+	  <None Remove="Resources\Images\flag_en.svg" />
+	  <None Remove="Resources\Images\flag_sk.svg" />
+	  <None Remove="Resources\Images\flag_xx.svg" />
+	  <None Remove="Resources\Images\folder_multiple.svg" />
+	  <None Remove="Resources\Images\help_circle.svg" />
+	  <None Remove="Resources\Images\information.svg" />
+	  <None Remove="Resources\Images\kcollect_icon.svg" />
+	  <None Remove="Resources\Images\menu.svg" />
+	  <None Remove="Resources\Images\star.svg" />
+	  <None Remove="Resources\Images\star_outline.svg" />
+	  <None Remove="Resources\Splash\splash.svg" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<EmbeddedResource Include="appsettings.json" />
+		<EmbeddedResource Condition="Exists('appsettings.local.json')" Include="appsettings.local.json" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="AutoMapper" Version="14.0.0" />
+		<PackageReference Include="CommunityToolkit.Maui" Version="14.0.1" />
+		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+		<PackageReference Include="Kodys.Maui.BarcodeScanning" Version="2024.11.5.3" />
+		<PackageReference Include="Kodys.Maui.CommonUtils" Version="2024.1.24.1" />
+		<PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="10.0.3" />
+		<PackageReference Include="Microsoft.Extensions.Configuration" Version="10.0.3" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.FileExtensions" Version="10.0.3" />
+		<PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.3" />
+		<PackageReference Include="Microsoft.Extensions.FileProviders.Embedded" Version="10.0.3" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.3" />
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+		<PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.16.0" />
+		<PackageReference Include="Xam.Plugin.SimpleAudioPlayer" Version="1.6.0" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\..\Kodys.Diagram\src\Kodys.Diagram.Data\Kodys.Diagram.Data.csproj" />
+	  <ProjectReference Include="..\..\Kodys.StateMachine.Engine\Kodys.StateMachineEngine.csproj" />
+	  <ProjectReference Include="..\..\Shared\KCollect.Shared.DTO.Common\KCollect.Shared.DTO.Common.csproj" />
+	  <ProjectReference Include="..\..\Shared\KCollect.Shared.DTO.Mobile\KCollect.Shared.DTO.Mobile.csproj" />
+	  <ProjectReference Include="..\..\Shared\KCollect.Shared.SignalR\KCollect.Shared.SignalR.csproj" />
+	  <ProjectReference Include="..\..\Shared\KCollect.Shared\KCollect.Shared.csproj" />
+	  <ProjectReference Include="..\kCollectMobileClient.Database\kCollectMobileClient.Database.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Compile Update="Resources\Translations\kCollectTranslations.Designer.cs">
+	    <DesignTime>True</DesignTime>
+	    <AutoGen>True</AutoGen>
+	    <DependentUpon>kCollectTranslations.resx</DependentUpon>
+	  </Compile>
+	  <Compile Update="Views\Components\SignalRNotificationText.xaml.cs">
+	    <DependentUpon>SignalRNotificationText.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="Views\Components\BusyIndicatorBar.xaml.cs">
+	    <DependentUpon>BusyIndicatorBar.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="Views\Components\Expander.xaml.cs">
+	    <DependentUpon>Expander.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="Views\Components\LanguageSelectorView.xaml.cs">
+	    <DependentUpon>LanguageSelectorView.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="Views\FeedbackPage.xaml.cs">
+	    <DependentUpon>FeedbackPage.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="Views\AboutPage.xaml.cs">
+	    <DependentUpon>%(Filename)</DependentUpon>
+	  </Compile>
+	  <Compile Update="Views\Components\BusyIndicatorView.xaml.cs">
+	    <DependentUpon>%(Filename)</DependentUpon>
+	  </Compile>
+	  <Compile Update="Views\ProcessesListPage.xaml.cs">
+	    <DependentUpon>ProcessesV2ListPage.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="Views\ProcessPage.xaml.cs">
+	    <DependentUpon>ProcessPage.xaml</DependentUpon>
+	  </Compile>
+	  <Compile Update="Views\SettingsPage.xaml.cs">
+	    <DependentUpon>%(Filename)</DependentUpon>
+	  </Compile>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <EmbeddedResource Update="Resources\Translations\kCollectTranslations.en.resx">
+	    <Generator></Generator>
+	  </EmbeddedResource>
+		<EmbeddedResource Update="Resources\Translations\kCollectTranslations.cs.resx">
+			<Generator></Generator>
+		</EmbeddedResource>
+	  <EmbeddedResource Update="Resources\Translations\kCollectTranslations.resx">
+	    <LastGenOutput>kCollectTranslations.Designer.cs</LastGenOutput>
+	    <Generator>ResXFileCodeGenerator</Generator>
+	  </EmbeddedResource>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <MauiXaml Update="Views\Components\SignalRNotificationText.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\Components\BusyIndicatorBar.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\Components\Expander.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\Components\LanguageSelectorView.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\FeedbackPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\AboutPage.xaml">
+	    <SubType>Designer</SubType>
+	    <Generator></Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\Components\BusyIndicatorView.xaml">
+	    <SubType>Designer</SubType>
+	    <Generator></Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\LoginPage.xaml">
+	    <Generator></Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\Modal\SelectDataModalPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\ProcessesListPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\ProcessPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\SettingsPage.xaml">
+	    <SubType>Designer</SubType>
+	    <Generator></Generator>
+	  </MauiXaml>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Update="Resources\AppIcon\appiconfg.svg">
+	    <BaseSize>250,250</BaseSize>
+	  </None>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <PackageReference Update="Microsoft.Maui.Controls.Compatibility" Version="8.0.7" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Maui.Controls" Version="10.0.41" />
+	</ItemGroup>
+</Project>

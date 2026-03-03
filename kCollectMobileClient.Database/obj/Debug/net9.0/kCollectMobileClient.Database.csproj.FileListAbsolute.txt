@@ -1,0 +1,12 @@
+C:\Git\k.Collect.Online\src\MobileApps\kCollectMobileClient.Database\bin\Debug\net9.0\kCollectMobileClient.Database.deps.json
+C:\Git\k.Collect.Online\src\MobileApps\kCollectMobileClient.Database\bin\Debug\net9.0\kCollectMobileClient.Database.dll
+C:\Git\k.Collect.Online\src\MobileApps\kCollectMobileClient.Database\bin\Debug\net9.0\kCollectMobileClient.Database.pdb
+C:\Git\k.Collect.Online\src\MobileApps\kCollectMobileClient.Database\obj\Debug\net9.0\kCollectMobileClient.Database.csproj.AssemblyReference.cache
+C:\Git\k.Collect.Online\src\MobileApps\kCollectMobileClient.Database\obj\Debug\net9.0\kCollectMobileClient.Database.GeneratedMSBuildEditorConfig.editorconfig
+C:\Git\k.Collect.Online\src\MobileApps\kCollectMobileClient.Database\obj\Debug\net9.0\kCollectMobileClient.Database.AssemblyInfoInputs.cache
+C:\Git\k.Collect.Online\src\MobileApps\kCollectMobileClient.Database\obj\Debug\net9.0\kCollectMobileClient.Database.AssemblyInfo.cs
+C:\Git\k.Collect.Online\src\MobileApps\kCollectMobileClient.Database\obj\Debug\net9.0\kCollectMobileClient.Database.csproj.CoreCompileInputs.cache
+C:\Git\k.Collect.Online\src\MobileApps\kCollectMobileClient.Database\obj\Debug\net9.0\kCollectMobileClient.Database.dll
+C:\Git\k.Collect.Online\src\MobileApps\kCollectMobileClient.Database\obj\Debug\net9.0\refint\kCollectMobileClient.Database.dll
+C:\Git\k.Collect.Online\src\MobileApps\kCollectMobileClient.Database\obj\Debug\net9.0\kCollectMobileClient.Database.pdb
+C:\Git\k.Collect.Online\src\MobileApps\kCollectMobileClient.Database\obj\Debug\net9.0\ref\kCollectMobileClient.Database.dll

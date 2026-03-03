@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:kCollectMobileClient.ViewModels"
+             xmlns:components="clr-namespace:kCollectMobileClient.Views.Components"
+             xmlns:resources="clr-namespace:kCollectMobileClient.Resources.Translations" 
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="kCollectMobileClient.Views.LoginPage"
+             x:DataType="viewModels:LoginViewModel"
+             Shell.NavBarIsVisible="False"
+             Shell.FlyoutBehavior="Disabled">
+    <ContentPage.Content>
+        <Grid>
+            <Grid StyleClass="ColorBackground" RowDefinitions="Auto,*,*">
+                <Grid.Background>
+                    <LinearGradientBrush EndPoint="1,0.3">
+                        <GradientStop Color="{AppThemeBinding Light={StaticResource Gray}, Dark={StaticResource Gray200}}" Offset="0.3" />
+                        <GradientStop Color="{AppThemeBinding Light={StaticResource Orange}, Dark={StaticResource Orange}}" Offset="1.0" />
+                    </LinearGradientBrush>
+                </Grid.Background>
+                <StackLayout Grid.Row="0" StyleClass="WithPadding" Orientation="Horizontal" HorizontalOptions="Center" VerticalOptions="Center">
+                    <Image Source="kcollect_full.svg" WidthRequest="300" HeightRequest="150" Aspect="AspectFit"/>
+                </StackLayout>
+                <Frame Grid.Row="2" StyleClass="ThemeBackground" CornerRadius="0"/>
+                <Border Grid.Row="1" StyleClass="ThemeBackground" Grid.RowSpan="2" Margin="-2">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="30,30,0,0" />
+                    </Border.StrokeShape>
+                    <StackLayout StyleClass="ThemeBackground,WithPadding" Spacing="25" VerticalOptions="FillAndExpand" >
+                        <StackLayout Margin="40,0,40,0" HeightRequest="47">
+                            <Entry HorizontalTextAlignment="Center"
+                                   Keyboard="Email"
+                                   Text="{Binding Username}"
+                                   toolkit:SetFocusOnEntryCompletedBehavior.NextElement="{x:Reference passwordEntry}"
+                                   Placeholder="{Binding LocalizationManager[Views_Login_Username_Hint]}"
+                                   IsReadOnly="{Binding IsBusy}"
+                                   ReturnType="Next"/>
+                        </StackLayout>
+                        <Grid Margin="40,0,40,0" HeightRequest="47">
+                            <Entry x:Name="passwordEntry"
+                                   HorizontalTextAlignment="Center"
+                                   IsPassword="{Binding IsPasswordHidden}"
+                                   Text="{Binding Password}"
+                                   Placeholder="{Binding LocalizationManager[Views_Login_Password_Hint]}"
+                                   IsReadOnly="{Binding IsBusy}"
+                                   ReturnType="Done"
+                                   ReturnCommand="{Binding LoginCommand}"/>
+                            <Grid HeightRequest="30" WidthRequest="30" HorizontalOptions="End" BackgroundColor="Transparent">
+                                <ImageButton Source="eye_off_outline" Command="{Binding ToggleShowPasswordCommand}" IsVisible="{Binding IsPasswordHidden}">
+                                    <ImageButton.Behaviors>
+                                        <toolkit:IconTintColorBehavior TintColor="{StaticResource Secondary}"/>
+                                    </ImageButton.Behaviors>
+                                </ImageButton>
+                                <ImageButton Source="eye_outline" Command="{Binding ToggleShowPasswordCommand}" IsVisible="{Binding IsPasswordVisible}">
+                                    <ImageButton.Behaviors>
+                                        <toolkit:IconTintColorBehavior TintColor="{StaticResource Secondary}"/>
+                                    </ImageButton.Behaviors>
+                                </ImageButton>
+                            </Grid>
+                        </Grid>
+                        <Button Margin="40,40,40,0" Text="{Binding LocalizationManager[Views_Login_Login_Button]}" Command="{Binding LoginCommand}"/>
+                        <Label VerticalOptions="End" HorizontalOptions="CenterAndExpand">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="k.Collect Mobile Platform "/>
+                                    <Span Text="v"/>
+                                    <Span Text="{Binding Version}"/>
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                        <StackLayout VerticalOptions="EndAndExpand"/>
+                        <components:LanguageSelectorView HorizontalOptions="End" WidthRequest="44" HeightRequest="33" LocalizationManager="{Binding LocalizationManager}" UserSettings="{Binding UserSettings}"/>
+                    </StackLayout>
+                </Border>
+            </Grid>
+            <components:BusyIndicatorBar IsBusy="{Binding IsBusy}" BusyText="{Binding BusyText}"/>
+        </Grid>
+    </ContentPage.Content>
+</ContentPage>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:components="clr-namespace:kCollectMobileClient.Views.Components"
+             x:DataType="{x:Type components:LanguageSelectorView}"
+             x:Class="kCollectMobileClient.Views.Components.LanguageSelectorView"
+             x:Name="this">
+    <Border BindingContext="{x:Reference this}" WidthRequest="{Binding WidthRequest}" HeightRequest="{Binding HeightRequest}" Stroke="Gray" StrokeThickness="2">
+        <Grid WidthRequest="{Binding WidthRequest}" HeightRequest="{Binding HeightRequest}">
+            <ImageButton Source="flag_xx" Command="{Binding SelectNextLanguage}"/>
+            <ImageButton Source="{Binding LocalizationManager.LanguageFlag}" Command="{Binding SelectNextLanguage}"/>
+        </Grid>
+    </Border>
+</ContentView>

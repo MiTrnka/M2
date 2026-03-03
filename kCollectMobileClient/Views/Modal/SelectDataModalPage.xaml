@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<controls:ModalPageBase xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:kCollectMobileClient.Views.Modal"
+             xmlns:classes="clr-namespace:kCollectMobileClient.Classes"
+             xmlns:json="clr-namespace:System.Text.Json.Nodes;assembly=System.Text.Json"
+             xmlns:viewModels="clr-namespace:kCollectMobileClient.ViewModels.ModalViewModel"
+             x:Class="kCollectMobileClient.Views.Modal.SelectDataModalPage"
+             x:TypeArguments="json:JsonObject"
+             x:DataType="viewModels:SelectDataModalViewModel"
+             Title="SelectDataModalPage">
+    <Grid RowDefinitions="Auto, *">
+        <Label Grid.Row="0" Margin="15,10,15,0" Text="{Binding LocalizationManager[Views_SelectDataModal_Title]}" HorizontalOptions="Center" FontSize="Large" FontAttributes="Bold"/>
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Data}" Margin="0,15,0,0">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="{x:Type classes:DataItem}">
+                    <StackLayout BindableLayout.ItemsSource="{Binding Values}" Spacing="6" Padding="15,5,15,5" Margin="0,20,0,0" BackgroundColor="#FDFDFD">
+                        <StackLayout.GestureRecognizers>
+                            <TapGestureRecognizer  Command="{Binding Source={x:RelativeSource AncestorType={x:Type viewModels:SelectDataModalViewModel}}, Path=DataItemSelected}" CommandParameter="{Binding .}" />
+                        </StackLayout.GestureRecognizers>
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="{x:Type classes:Pair}">
+                                <Grid ColumnDefinitions="1*, 2*" RowSpacing="2" BackgroundColor="#FDFDFD">
+                                    <Label Grid.Column="0" Text="{Binding Key}" FontAttributes="Bold"/>
+                                    <Label Grid.Column="1" Text="{Binding Value}"/>
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </StackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</controls:ModalPageBase>

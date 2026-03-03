@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:components="clr-namespace:kCollectMobileClient.Views.Components"
+             x:DataType="{x:Type components:SignalRNotificationText}"
+             x:Class="kCollectMobileClient.Views.Components.SignalRNotificationText"
+             x:Name="this">
+    <Grid ColumnDefinitions="*" RowDefinitions="Auto" BindingContext="{x:Reference this}" BackgroundColor="{Binding BackgroundColor}">
+        <Label x:Name="LabelStrip" LineBreakMode="WordWrap" MaxLines="2" Text="{Binding Text}" TextColor="LawnGreen" MaximumWidthRequest="200" IsVisible="{Binding IsTextVisible}" BackgroundColor="{Binding BackgroundColor}"/>
+    </Grid>
+</ContentView>

@@ -1,0 +1,169 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vc="clr-namespace:kCollectMobileClient.Objects.VisualContainers"
+             xmlns:dp="clr-namespace:Kodys.Diagram.Data.Parts.VisualParts;assembly=Kodys.Diagram.Data"
+             xmlns:components="clr-namespace:kCollectMobileClient.Views.Components"
+             xmlns:selectors="clr-namespace:kCollectMobileClient.Classes"
+             xmlns:common="clr-namespace:kCollectMobileClient.Common"
+             xmlns:viewModels="clr-namespace:kCollectMobileClient.ViewModels"
+             xmlns:resources="clr-namespace:kCollectMobileClient.Resources.Translations"
+             xmlns:xct="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="kCollectMobileClient.Views.ProcessPage"
+             x:DataType="viewModels:ProcessViewModel"
+             x:Name="NameProcessPage"
+             Visual="Material">
+    <Shell.TitleView>
+        <StackLayout Orientation="Horizontal">
+            <Label StyleClass="Title" Text="{Binding StateLabel}" FontAttributes="None"/>
+        </StackLayout>
+    </Shell.TitleView>
+    <Shell.BackButtonBehavior>
+        <BackButtonBehavior Command="{Binding BackPressCommand}"/>
+    </Shell.BackButtonBehavior>
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <xct:InvertedBoolConverter x:Key="InvertedBoolConverter" />
+
+            <DataTemplate x:Key="label" x:DataType="vc:BindableStringPart">
+                <Label Text="{Binding Text}"/>
+            </DataTemplate>
+
+            <DataTemplate x:Key="textInput" x:DataType="vc:BindableStringPart">
+                <Grid RowDefinitions="Auto, Auto" ColumnDefinitions="*">
+                    <Label Grid.Row="0" Text="{Binding ValueName}" IsVisible="{Binding IsValueNameVisible}" FontSize="Small"/>
+                    <Entry Grid.Row="1"
+                           Text="{Binding Text}"
+                           AutomationId="{Binding Id}"
+                           IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}, Source={x:RelativeSource AncestorType={x:Type viewModels:ProcessViewModel}}}"
+                           ClearButtonVisibility="WhileEditing"
+                           ReturnType="Next"
+                           ReturnCommand="{Binding BindingContext.FocusNextFrom, Source={x:Reference NameProcessPage}}"
+                           ReturnCommandParameter="{Binding .}"
+                           Focused="VisualPart_Focused"/>
+                </Grid>
+            </DataTemplate>
+
+            <DataTemplate x:Key="numberLabel" x:DataType="vc:BindableNumberPart">
+                <Label Text="{Binding Number}"/>
+            </DataTemplate>
+
+            <DataTemplate x:Key="numberInput" x:DataType="vc:BindableNumberPart">
+                <Grid RowDefinitions="Auto, Auto" ColumnDefinitions="*">
+                    <Label Grid.Row="0" Text="{Binding ValueName}" IsVisible="{Binding IsValueNameVisible}" FontSize="Small"/>
+                    <Entry Grid.Row="1"
+                           Text="{Binding Number}"
+                           AutomationId="{Binding Id}"
+                           Keyboard="Numeric"
+                           IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}, Source={x:RelativeSource AncestorType={x:Type viewModels:ProcessViewModel}}}"
+                           ReturnType="Next"
+                           ReturnCommand="{Binding BindingContext.FocusNextFrom, Source={x:Reference NameProcessPage}}"
+                           ReturnCommandParameter="{Binding .}"
+                           Focused="VisualPart_Focused"/>
+                </Grid>
+            </DataTemplate>
+
+            <DataTemplate x:Key="dateTimeLabel" x:DataType="vc:BindableDateTimePart">
+                <Label Text="{Binding Datetime}"/>
+            </DataTemplate>
+
+            <DataTemplate x:Key="dateTimePicker" x:DataType="vc:BindableDateTimePart">
+                <Grid RowDefinitions="Auto, Auto" ColumnDefinitions="Auto,Auto">
+                    <Label Grid.Row="0" Grid.ColumnSpan="3" Text="{Binding ValueName}" IsVisible="{Binding IsValueNameVisible}" FontSize="Small"/>
+                    <DatePicker Grid.Row="1"
+                                Grid.Column="0"
+                                Date="{Binding Datetime.Date}"
+                                IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}, Source={x:RelativeSource AncestorType={x:Type viewModels:ProcessViewModel}}}"/>
+                    <TimePicker Grid.Row="1"
+                                Grid.Column="1"
+                                Time="{Binding Datetime.TimeOfDay}"
+                                IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}, Source={x:RelativeSource AncestorType={x:Type viewModels:ProcessViewModel}}}"/>
+                </Grid>
+            </DataTemplate>
+
+            <DataTemplate x:Key="decimalLabel" x:DataType="vc:BindableDecimalPart">
+                <Label Text="{Binding Number}"/>
+            </DataTemplate>
+
+            <DataTemplate x:Key="decimalInput" x:DataType="vc:BindableDecimalPart">
+                <Grid RowDefinitions="Auto, Auto" ColumnDefinitions="*">
+                    <Label Grid.Row="0" Text="{Binding ValueName}" IsVisible="{Binding IsValueNameVisible}" FontSize="Small"/>
+                    <Entry Grid.Row="1"
+               Text="{Binding Number}"
+               AutomationId="{Binding Id}"
+               Keyboard="Numeric"
+               IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}, Source={x:RelativeSource AncestorType={x:Type viewModels:ProcessViewModel}}}"
+               ReturnType="Next"
+               ReturnCommand="{Binding BindingContext.FocusNextFrom, Source={x:Reference NameProcessPage}}"
+               ReturnCommandParameter="{Binding .}"
+               Focused="VisualPart_Focused"/>
+                </Grid>
+            </DataTemplate>
+
+            <DataTemplate x:Key="button" x:DataType="vc:BindableStringPart">
+                <Button Text="{Binding Text}"
+                        Command="{Binding UserInteraction, Source={x:RelativeSource AncestorType={x:Type viewModels:ProcessViewModel}}}"
+                        CommandParameter="{Binding VisualPart}"
+                        IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}, Source={x:RelativeSource AncestorType={x:Type viewModels:ProcessViewModel}}}"/>
+            </DataTemplate>
+
+            <DataTemplate x:Key="checkbox" x:DataType="vc:BindableBoolPart">
+                <Grid RowDefinitions="Auto, Auto" ColumnDefinitions="*">
+                    <Label Grid.Row="0" Text="{Binding ValueName}" IsVisible="{Binding IsValueNameVisible}" FontSize="Small"/>
+                    <CheckBox Grid.Row="1" HorizontalOptions="Start" IsChecked="{Binding BoolValue}" IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}, Source={x:RelativeSource AncestorType={x:Type viewModels:ProcessViewModel}}}"/>
+                </Grid>
+            </DataTemplate>
+
+            <DataTemplate x:Key="radiobutton" x:DataType="vc:BindableBoolPart">
+                <Grid RowDefinitions="Auto, Auto" ColumnDefinitions="*">
+                    <Label Grid.Row="0" Text="{Binding ValueName}" IsVisible="{Binding IsValueNameVisible}" FontSize="Small"/>
+                    <RadioButton Grid.Row="1" HorizontalOptions="Start"  IsChecked="{Binding BoolValue}" GroupName="main" IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}, Source={x:RelativeSource AncestorType={x:Type viewModels:ProcessViewModel}}}"/>
+                </Grid>
+            </DataTemplate>
+
+            <DataTemplate x:Key="boolLabel" x:DataType="vc:BindableBoolPart">
+                <Grid RowDefinitions="Auto, Auto" ColumnDefinitions="*">
+                    <Label Grid.Row="0" Text="{Binding ValueName}" IsVisible="{Binding IsValueNameVisible}" FontSize="Small"/>
+                    <CheckBox Grid.Row="1" HorizontalOptions="Start" IsChecked="{Binding BoolValue}" IsEnabled="False"/>
+                </Grid>
+            </DataTemplate>
+
+            <selectors:VisualPartSelector x:Key="visualElementsSelector"
+                                LabelTemplate="{StaticResource label}"
+                                TextBoxTemplate="{StaticResource textInput}"
+                                NumberLabelTemplate="{StaticResource numberLabel}"
+                                NumberInputTemplate="{StaticResource numberInput}"
+                                DecimalLabelTemplate="{StaticResource decimalLabel}"
+                                DecimalInputTemplate="{StaticResource decimalInput}"
+                                ButtonTemplate="{StaticResource button}"
+                                DateTimeLabelTemplate="{StaticResource dateTimeLabel}"
+                                DateTimePickerTemplate="{StaticResource dateTimePicker}"
+                                CheckboxTemplate="{StaticResource checkbox}"
+                                RadioButtonTemplate="{StaticResource radiobutton}"
+                                BoolLabelTemplate="{StaticResource boolLabel}"
+                                          />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    <ContentPage.Content>
+        <Grid>
+            <Grid RowDefinitions="*, Auto" StyleClass="WithPadding">
+                <CollectionView Grid.Row="0"
+                         x:Name="CollView"
+                         ItemsSource="{Binding VisualElements}"
+                         ItemTemplate="{StaticResource visualElementsSelector}"
+                         SelectionMode="None"
+                         ItemSizingStrategy="MeasureAllItems">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Vertical" ItemSpacing="15"/>
+                    </CollectionView.ItemsLayout>
+                </CollectionView>
+                <StackLayout Grid.Row="1" Orientation="Horizontal" HorizontalOptions="Center" VerticalOptions="End" Spacing="16">
+                    <Button Text="{Binding LocalizationManager[Common_Ok]}" x:Name="OkButton" Command="{Binding UserInteraction}" IsVisible="{Binding IsOkButtonVisible}" IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}"/>
+                    <Button Text="{Binding LocalizationManager[Common_Scan]}" Command="{Binding ScanButtonPress}" IsVisible="{Binding IsScanButtonVisible}"/>
+                    <Button Text="{Binding LocalizationManager[Common_Continue]}" Command="{Binding UserInteraction}" IsVisible="{Binding IsContinueEnigneButtonVisible}" IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}"/>
+                </StackLayout>
+            </Grid>
+            <components:BusyIndicatorBar IsBusy="{Binding IsBusy}" BusyText="{Binding BusyText}"/>
+        </Grid>
+    </ContentPage.Content>
+</ContentPage>

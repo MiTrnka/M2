@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:components="clr-namespace:kCollectMobileClient.Views.Components"
+             xmlns:classes="clr-namespace:kCollectMobileClient.Objects"
+             xmlns:viewModels="clr-namespace:kCollectMobileClient.ViewModels"
+             xmlns:resources="clr-namespace:kCollectMobileClient.Resources.Translations"
+             x:Class="kCollectMobileClient.Views.ProcessesListPage"
+             x:DataType="viewModels:ProcessesListViewModel"
+             Visual="Material"
+             Title="{Binding LocalizationManager[Views_ProcessesList_Title_Label]}">
+    <ContentPage.Content>
+        <Grid>
+            <StackLayout>
+                <RefreshView IsRefreshing="{Binding IsRefreshing}" Command="{Binding RefreshCommand}">
+                    <CollectionView ItemsSource="{Binding Processes}" SelectionMode="None" ItemSizingStrategy="MeasureAllItems">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="classes:ProcessMetadata">
+                                <Grid Margin="2,10,2,0" RowDefinitions="*, Auto" ColumnDefinitions="10,*" StyleClass="ThemeBackgroundHighlight">
+                                    <Grid.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding Source={x:RelativeSource AncestorType={x:Type viewModels:ProcessesListViewModel}}, Path=ProcessSelected}" CommandParameter="{Binding .}"/>
+                                    </Grid.GestureRecognizers>
+                                    <StackLayout x:Name="LeftStrip" Grid.RowSpan="2" Grid.Row="0" Grid.Column="0" BackgroundColor="{x:StaticResource Secondary}"/>
+                                    <Label Grid.Row="0" Grid.Column="1" Text="{Binding Name}" FontAttributes="Bold" VerticalTextAlignment="Center" HorizontalOptions="FillAndExpand" LineBreakMode="WordWrap" Margin="10,5,0,0"/>
+                                    <StackLayout MinimumHeightRequest="30" Grid.Row="1" Grid.Column="1" Orientation="Horizontal" BackgroundColor="Transparent" Margin="10,0,0,5">
+                                        <!--<Label Text="{Binding Id}" FontSize="Small" VerticalTextAlignment="Center" Margin="0,0,10,0"/>-->
+                                    </StackLayout>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </RefreshView>
+            </StackLayout>
+            <components:BusyIndicatorBar IsBusy="{Binding IsBusy}" BusyText="{Binding BusyText}"/>
+            <Label Text="{Binding LocalizationManager[Common_TryImportData_Label]}" VerticalOptions="Center" HorizontalOptions="Center" TextColor="Gray" IsVisible="{Binding IsCollectionEmpty}"/>
+        </Grid>
+    </ContentPage.Content>
+</ContentPage>

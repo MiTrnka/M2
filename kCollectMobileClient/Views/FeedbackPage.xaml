@@ -1,0 +1,146 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:kCollectMobileClient.ViewModels"
+             xmlns:components="clr-namespace:kCollectMobileClient.Views.Components"
+             xmlns:resources="clr-namespace:kCollectMobileClient.Resources.Translations" 
+             xmlns:converters="clr-namespace:kCollectMobileClient.Converters" 
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="kCollectMobileClient.Views.FeedbackPage"
+             x:DataType="viewModels:FeedbackViewModel"
+             Visual="Material"
+             Title="{Binding LocalizationManager[Views_Feedback_Title_Label]}">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <x:Int32 x:Key="Static1">1</x:Int32>
+            <x:Int32 x:Key="Static2">2</x:Int32>
+            <x:Int32 x:Key="Static3">3</x:Int32>
+            <x:Int32 x:Key="Static4">4</x:Int32>
+            <x:Int32 x:Key="Static5">5</x:Int32>
+        </ResourceDictionary>
+        <converters:IntToVisibleStarConverter x:Key="intToVisibleStar" />
+    </ContentPage.Resources>
+    <ContentPage.Content>
+        <Grid>
+            <Grid StyleClass="WithPadding" RowDefinitions="Auto,*,Auto" RowSpacing="15">
+                <StackLayout Grid.Row="0" Orientation="Horizontal">
+                    <ImageButton WidthRequest="50" HeightRequest="50" Command="{Binding StarPressed}" Source="star_outline">
+                        <ImageButton.Behaviors>
+                            <toolkit:IconTintColorBehavior TintColor="Gold"/>
+                        </ImageButton.Behaviors>
+                        <ImageButton.CommandParameter>
+                            <x:Int32>1</x:Int32>
+                        </ImageButton.CommandParameter>
+                    </ImageButton>
+                    <ImageButton WidthRequest="50" HeightRequest="50" Command="{Binding StarPressed}" Source="star_outline">
+                        <ImageButton.Behaviors>
+                            <toolkit:IconTintColorBehavior TintColor="Gold"/>
+                        </ImageButton.Behaviors>
+                        <ImageButton.CommandParameter>
+                            <x:Int32>2</x:Int32>
+                        </ImageButton.CommandParameter>
+                    </ImageButton>
+                    <ImageButton WidthRequest="50" HeightRequest="50" Command="{Binding StarPressed}" Source="star_outline">
+                        <ImageButton.Behaviors>
+                            <toolkit:IconTintColorBehavior TintColor="Gold"/>
+                        </ImageButton.Behaviors>
+                        <ImageButton.CommandParameter>
+                            <x:Int32>3</x:Int32>
+                        </ImageButton.CommandParameter>
+                    </ImageButton>
+                    <ImageButton WidthRequest="50" HeightRequest="50" Command="{Binding StarPressed}" Source="star_outline">
+                        <ImageButton.Behaviors>
+                            <toolkit:IconTintColorBehavior TintColor="Gold"/>
+                        </ImageButton.Behaviors>
+                        <ImageButton.CommandParameter>
+                            <x:Int32>4</x:Int32>
+                        </ImageButton.CommandParameter>
+                    </ImageButton>
+                    <ImageButton WidthRequest="50" HeightRequest="50" Command="{Binding StarPressed}" Source="star_outline">
+                        <ImageButton.Behaviors>
+                            <toolkit:IconTintColorBehavior TintColor="Gold"/>
+                        </ImageButton.Behaviors>
+                        <ImageButton.CommandParameter>
+                            <x:Int32>5</x:Int32>
+                        </ImageButton.CommandParameter>
+                    </ImageButton>
+                </StackLayout>
+                <StackLayout Grid.Row="0" Orientation="Horizontal">
+                    <ImageButton WidthRequest="50" HeightRequest="50" Command="{Binding StarPressed}" Source="star">
+                        <ImageButton.Behaviors>
+                            <toolkit:IconTintColorBehavior TintColor="Gold"/>
+                        </ImageButton.Behaviors>
+                        <ImageButton.CommandParameter>
+                            <x:Int32>1</x:Int32>
+                        </ImageButton.CommandParameter>
+                        <ImageButton.IsVisible>
+                            <MultiBinding Converter="{StaticResource intToVisibleStar}">
+                                <Binding Source="{StaticResource Static1}" />
+                                <Binding Path="StarCount"/>
+                            </MultiBinding>
+                        </ImageButton.IsVisible>
+                    </ImageButton>
+                    <ImageButton WidthRequest="50" HeightRequest="50" Command="{Binding StarPressed}" Source="star">
+                        <ImageButton.Behaviors>
+                            <toolkit:IconTintColorBehavior TintColor="Gold"/>
+                        </ImageButton.Behaviors>
+                        <ImageButton.CommandParameter>
+                            <x:Int32>2</x:Int32>
+                        </ImageButton.CommandParameter>
+                        <ImageButton.IsVisible>
+                            <MultiBinding Converter="{StaticResource intToVisibleStar}">
+                                <Binding Source="{StaticResource Static2}" />
+                                <Binding Path="StarCount"/>
+                            </MultiBinding>
+                        </ImageButton.IsVisible>
+                    </ImageButton>
+                    <ImageButton WidthRequest="50" HeightRequest="50" Command="{Binding StarPressed}" Source="star">
+                        <ImageButton.Behaviors>
+                            <toolkit:IconTintColorBehavior TintColor="Gold"/>
+                        </ImageButton.Behaviors>
+                        <ImageButton.CommandParameter>
+                            <x:Int32>3</x:Int32>
+                        </ImageButton.CommandParameter>
+                        <ImageButton.IsVisible>
+                            <MultiBinding Converter="{StaticResource intToVisibleStar}">
+                                <Binding Source="{StaticResource Static3}" />
+                                <Binding Path="StarCount"/>
+                            </MultiBinding>
+                        </ImageButton.IsVisible>
+                    </ImageButton>
+                    <ImageButton WidthRequest="50" HeightRequest="50" Command="{Binding StarPressed}" Source="star">
+                        <ImageButton.Behaviors>
+                            <toolkit:IconTintColorBehavior TintColor="Gold"/>
+                        </ImageButton.Behaviors>
+                        <ImageButton.CommandParameter>
+                            <x:Int32>4</x:Int32>
+                        </ImageButton.CommandParameter>
+                        <ImageButton.IsVisible>
+                            <MultiBinding Converter="{StaticResource intToVisibleStar}">
+                                <Binding Source="{StaticResource Static4}" />
+                                <Binding Path="StarCount"/>
+                            </MultiBinding>
+                        </ImageButton.IsVisible>
+                    </ImageButton>
+                    <ImageButton WidthRequest="50" HeightRequest="50" Command="{Binding StarPressed}" Source="star">
+                        <ImageButton.Behaviors>
+                            <toolkit:IconTintColorBehavior TintColor="Gold"/>
+                        </ImageButton.Behaviors>
+                        <ImageButton.CommandParameter>
+                            <x:Int32>5</x:Int32>
+                        </ImageButton.CommandParameter>
+                        <ImageButton.IsVisible>
+                            <MultiBinding Converter="{StaticResource intToVisibleStar}">
+                                <Binding Source="{StaticResource Static5}" />
+                                <Binding Path="StarCount"/>
+                            </MultiBinding>
+                        </ImageButton.IsVisible>
+                    </ImageButton>
+                </StackLayout>
+                <Editor Grid.Row="1" Placeholder="{Binding LocalizationManager[Views_Feedback_Textbox_Hint]}" Text="{Binding FeedbackText}" FontSize="{StaticResource NormalFontSize}" MaxLength="2000"/>
+                <Button Grid.Row="2" Text="{Binding LocalizationManager[Common_Send]}" Command="{Binding SendCommand}" HorizontalOptions="Center" IsEnabled="{Binding CanSendFeedback}"/>
+            </Grid>
+            <components:BusyIndicatorBar IsBusy="{Binding IsBusy}" BusyText="{Binding BusyText}"/>
+        </Grid>
+    </ContentPage.Content>
+</ContentPage>

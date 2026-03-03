@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:kCollectMobileClient.ViewModels"
+             xmlns:resources="clr-namespace:kCollectMobileClient.Resources.Translations"
+             xmlns:components="clr-namespace:kCollectMobileClient.Views.Components"
+             x:Class="kCollectMobileClient.Views.SettingsPage"
+             x:DataType="viewModels:SettingsViewModel"
+             Visual="Material"
+             Title="{Binding LocalizationManager[Views_Settings_Title_Label]}">
+    <ContentPage.Content>
+        <Grid>
+            <Grid RowDefinitions="*,Auto" StyleClass="WithPadding">
+                <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnDefinitions="*,Auto" Grid.Row="0" ColumnSpacing="20" RowSpacing="30">
+                    <Label Grid.Row="0" Grid.Column="0" VerticalTextAlignment="Center" Text="{Binding LocalizationManager[Views_Settings_JumpToNextTextBoxAfterScan_Lable]}" LineBreakMode="WordWrap"/>
+                    <Switch Grid.Row="0" Grid.Column="1" IsToggled="{Binding JumpToNextTextBoxAfterScan}"/>
+                    <Label Grid.Row="1" Grid.Column="0" VerticalTextAlignment="Center" Text="{Binding LocalizationManager[Views_Settings_AutomaticNextStateAfterLastScan_Lable]}"/>
+                    <Switch Grid.Row="1" Grid.Column="1" IsToggled="{Binding AutomaticNextStateAfterLastScan}"/>
+                    <Label Grid.Row="2" Grid.Column="0" VerticalTextAlignment="Center" Text="{Binding LocalizationManager[Views_Settings_AutomaticLoginIfPossible_Lable]}"/>
+                    <Switch Grid.Row="2" Grid.Column="1" IsToggled="{Binding AutomaticLoginIfPossible}"/>
+                    <Label Grid.Row="3" Grid.Column="0" VerticalTextAlignment="Center" Text="{Binding LocalizationManager[Views_Settings_SignalRHubConnection_Lable]}"/>
+                    <Switch Grid.Row="3" Grid.Column="1" IsToggled="{Binding SignalRHubConnection}"/>
+                    <Label Grid.Row="4" Grid.Column="0" VerticalTextAlignment="Center" Text="{Binding LocalizationManager[Views_Settings_Language_Label]}"/>
+                    <components:LanguageSelectorView Grid.Row="4" Grid.Column="1" WidthRequest="44" HeightRequest="33" LocalizationManager="{Binding LocalizationManager}" UserSettings="{Binding UserSettings}"/>
+                </Grid>
+                <StackLayout Grid.Row="1" Margin="40,0,40,0" VerticalOptions="End">
+                    <Button Text="{Binding LocalizationManager[Views_Settings_PruneDb_Button]}" Command="{Binding PruneDB}" TextColor="{StaticResource White}" BackgroundColor="{StaticResource Dangerous}"/>
+                </StackLayout>
+            </Grid>
+            <components:BusyIndicatorBar IsBusy="{Binding IsBusy}" BusyText="{Binding BusyText}"/>
+        </Grid>
+    </ContentPage.Content>
+</ContentPage>

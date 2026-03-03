@@ -1,0 +1,534 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Views_Settings_Title_Label" xml:space="preserve">
+    <value>Nastavení</value>
+  </data>
+  <data name="Views_Login_Password_Hint" xml:space="preserve">
+    <value>Heslo</value>
+  </data>
+  <data name="Common_Back" xml:space="preserve">
+    <value>Zpět</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Zrušit</value>
+  </data>
+  <data name="Common_Confirm" xml:space="preserve">
+    <value>Potvrdit</value>
+  </data>
+  <data name="Common_Confirmation" xml:space="preserve">
+    <value>Potvrzení</value>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>Smazat</value>
+  </data>
+  <data name="Common_Error_NoConnection" xml:space="preserve">
+    <value>Nepodařilo se připojit ke službě</value>
+  </data>
+  <data name="Common_Fill" xml:space="preserve">
+    <value>Vyplňte</value>
+  </data>
+  <data name="Common_Name" xml:space="preserve">
+    <value>Název</value>
+  </data>
+  <data name="Common_Next" xml:space="preserve">
+    <value>Další</value>
+  </data>
+  <data name="Common_NoHeaders_Label" xml:space="preserve">
+    <value>Zatím se nevytvořily žádné hlavičky</value>
+  </data>
+  <data name="Common_Ok" xml:space="preserve">
+    <value>Ok</value>
+  </data>
+  <data name="Common_Recover" xml:space="preserve">
+    <value>Obnovit</value>
+  </data>
+  <data name="Common_Scan" xml:space="preserve">
+    <value>Skenovat</value>
+  </data>
+  <data name="Common_Send" xml:space="preserve">
+    <value>Odeslat</value>
+  </data>
+  <data name="Common_TryImportData_Label" xml:space="preserve">
+    <value>Zkuste provést Import dat</value>
+  </data>
+  <data name="Dialog_Error_Message" xml:space="preserve">
+    <value>Došlo k chybě</value>
+  </data>
+  <data name="Dialog_Error_Title" xml:space="preserve">
+    <value>Chyba</value>
+  </data>
+  <data name="Meta_LanguageName" xml:space="preserve">
+    <value>Čeština</value>
+  </data>
+  <data name="Views_About_Title_Label" xml:space="preserve">
+    <value>O Aplikaci</value>
+  </data>
+  <data name="Views_About_Version_Label" xml:space="preserve">
+    <value>Verze:</value>
+  </data>
+  <data name="Views_Feedback_BusyText_Sending" xml:space="preserve">
+    <value>Odesílám zpětnou vazbu</value>
+  </data>
+  <data name="Views_Feedback_DialogConfirmEmptyFeedback_Message" xml:space="preserve">
+    <value>Odeslat zpětnou vazbu bez popisu?</value>
+  </data>
+  <data name="Views_Feedback_Textbox_Hint" xml:space="preserve">
+    <value>Zde můžete napsat hodnocení nebo připomínku.</value>
+  </data>
+  <data name="Views_Feedback_Title_Label" xml:space="preserve">
+    <value>Zpětná vazba</value>
+  </data>
+  <data name="Views_Feedback_Toast_SuccesfulSend" xml:space="preserve">
+    <value>Zpětná vazba byla odeslána</value>
+  </data>
+  <data name="Views_HeaderItems_DialogConfirmDelete_Message" xml:space="preserve">
+    <value>Opravdu smazat záznam '{0}'?</value>
+  </data>
+  <data name="Views_HeaderItems_SnackBarDelete_Message" xml:space="preserve">
+    <value>Položka smazána</value>
+  </data>
+  <data name="Views_HeaderItems_Title_Label" xml:space="preserve">
+    <value>Položky hlavičky:</value>
+  </data>
+  <data name="Views_Headers_DialogConfirmDelete_Message" xml:space="preserve">
+    <value>Opravdu smazat hlavičku '{0}'?</value>
+  </data>
+  <data name="Views_Headers_SnackBarDelete_Message" xml:space="preserve">
+    <value>Hlavička smazána</value>
+  </data>
+  <data name="Views_Headers_SnackBarEmptyCollection_Message" xml:space="preserve">
+    <value>Hlavička neobsahuje žádné položky</value>
+  </data>
+  <data name="Views_Headers_Title_Label" xml:space="preserve">
+    <value>Hlavičky:</value>
+  </data>
+  <data name="Views_Login_BusyText_GeneratingDB" xml:space="preserve">
+    <value>Generuje se databáze</value>
+  </data>
+  <data name="Views_Login_BusyText_Logging" xml:space="preserve">
+    <value>Probíhá přihlášení</value>
+  </data>
+  <data name="Views_Login_Error_Unauthorized" xml:space="preserve">
+    <value>Neznámé přihlašovací údaje</value>
+  </data>
+  <data name="Views_Login_Login_Button" xml:space="preserve">
+    <value>Přihlásit</value>
+  </data>
+  <data name="Views_Login_Username_Hint" xml:space="preserve">
+    <value>Uživatelské jméno</value>
+  </data>
+  <data name="Views_Menu_BusyText_CollectingExportData" xml:space="preserve">
+    <value>Shromažďuji data k odeslání</value>
+  </data>
+  <data name="Views_Menu_BusyText_DownloadingImportData" xml:space="preserve">
+    <value>Stahují se nová data</value>
+  </data>
+  <data name="Views_Menu_BusyText_DownloadingStateMachines" xml:space="preserve">
+    <value>Stahují se pracovní procesy</value>
+  </data>
+  <data name="Views_Menu_BusyText_SavingImportData" xml:space="preserve">
+    <value>Zapisují se data do zařízení</value>
+  </data>
+  <data name="Views_Menu_BusyText_SavingStateMachines" xml:space="preserve">
+    <value>Zapisuji se pracovní procesy do zařízení</value>
+  </data>
+  <data name="Views_Menu_BusyText_SendingExportData" xml:space="preserve">
+    <value>Odesílám data</value>
+  </data>
+  <data name="Views_Menu_Item_About" xml:space="preserve">
+    <value>O Aplikaci</value>
+  </data>
+  <data name="Views_Menu_Item_Export" xml:space="preserve">
+    <value>Export dat</value>
+  </data>
+  <data name="Views_Menu_Item_Feedback" xml:space="preserve">
+    <value>Zpětná vazba</value>
+  </data>
+  <data name="Views_Menu_Item_Headers" xml:space="preserve">
+    <value>Hlavičky</value>
+  </data>
+  <data name="Views_Menu_Item_Import" xml:space="preserve">
+    <value>Import dat</value>
+  </data>
+  <data name="Views_Menu_Item_Processes" xml:space="preserve">
+    <value>Procesy</value>
+  </data>
+  <data name="Views_Menu_Item_Selections" xml:space="preserve">
+    <value>Číselníky</value>
+  </data>
+  <data name="Views_Menu_Item_Settings" xml:space="preserve">
+    <value>Nastavení</value>
+  </data>
+  <data name="Views_Menu_Title_Label" xml:space="preserve">
+    <value>Menu</value>
+  </data>
+  <data name="Views_Menu_Toast_ConfirmLogout" xml:space="preserve">
+    <value>Pro odhlášení opakujte kliknutí</value>
+  </data>
+  <data name="Views_Menu_Toast_SuccessfulExportData" xml:space="preserve">
+    <value>Data úspěšně odeslána</value>
+  </data>
+  <data name="Views_Menu_Toast_SuccessfulImportData" xml:space="preserve">
+    <value>Data úspěšně stažena</value>
+  </data>
+  <data name="Views_Process_BusyText_StartingFirstState" xml:space="preserve">
+    <value>Připravuje se první krok procesu</value>
+  </data>
+  <data name="Views_Process_BusyText_TransitionToNextState" xml:space="preserve">
+    <value>Přechod do dalšího kroku procesu</value>
+  </data>
+  <data name="Views_Process_ListViewSelect_Title" xml:space="preserve">
+    <value>Vyber z dostupných:</value>
+  </data>
+  <data name="Views_ProcessesList_Title_Label" xml:space="preserve">
+    <value>Dostupné procesy:</value>
+  </data>
+  <data name="Views_SelectionItems_DialogConfirmDelete_Message" xml:space="preserve">
+    <value>Opravdu smazat záznam '{0}'?</value>
+  </data>
+  <data name="Views_SelectionItems_SnackBarDelete_Message" xml:space="preserve">
+    <value>Položka smazána</value>
+  </data>
+  <data name="Views_SelectionItems_Title_Label" xml:space="preserve">
+    <value>Číselník:</value>
+  </data>
+  <data name="Views_Selections_DialogConfirmDelete_Message" xml:space="preserve">
+    <value>Opravdu smazat číselník '{0}'?</value>
+  </data>
+  <data name="Views_Selections_SnackBarDelete_Message" xml:space="preserve">
+    <value>Číselník smazán</value>
+  </data>
+  <data name="Views_Selections_SnackBarEmptyCollection_Message" xml:space="preserve">
+    <value>Číselník neobsahuje žádné položky</value>
+  </data>
+  <data name="Views_Selections_Title_Label" xml:space="preserve">
+    <value>Dostupné číselníky:</value>
+  </data>
+  <data name="Views_Settings_AutomaticLoginIfPossible_Lable" xml:space="preserve">
+    <value>Automaticky se přihlašovat, pokud je to možné</value>
+  </data>
+  <data name="Views_Settings_AutomaticNextStateAfterLastScan_Lable" xml:space="preserve">
+    <value>Automaticky potvrdit po naskenování poslední položky</value>
+  </data>
+  <data name="Views_Settings_BusyText_PruneDb" xml:space="preserve">
+    <value>Promazávám místní záznamy</value>
+  </data>
+  <data name="Views_Settings_DialogConfirmPruneDb_Message" xml:space="preserve">
+    <value>Opravdu smazat všechna data?</value>
+  </data>
+  <data name="Views_Settings_JumpToNextTextBoxAfterScan_Lable" xml:space="preserve">
+    <value>Automaticky skočit na další pole po skenování</value>
+  </data>
+  <data name="Views_Settings_Language_Label" xml:space="preserve">
+    <value>Jazyk</value>
+  </data>
+  <data name="Views_Settings_PruneDb_Button" xml:space="preserve">
+    <value>Smazat všechna data</value>
+  </data>
+  <data name="Views_Menu_Item_Help" xml:space="preserve">
+    <value>Pomoc</value>
+  </data>
+  <data name="Views_Menu_Item_Logout" xml:space="preserve">
+    <value>Odhlásit</value>
+  </data>
+  <data name="Views_SelectProcessHeaders_Title_Label" xml:space="preserve">
+    <value>Vyber proces hlaviček:</value>
+  </data>
+  <data name="Views_Process_DialogConfirmLeave_Title" xml:space="preserve">
+    <value>Opravdu si přejete proces ukončit?</value>
+  </data>
+  <data name="Views_Label_NotSet" xml:space="preserve">
+    <value>Nezadáno</value>
+  </data>
+  <data name="SpecialValidationErrorType_CannotBeParsedToInt32" xml:space="preserve">
+    <value>Zadaná hodnota musí být číslo</value>
+  </data>
+  <data name="ValidationError" xml:space="preserve">
+    <value>Chyba validace</value>
+  </data>
+  <data name="SpecialValidationErrorType_InvalidRegex" xml:space="preserve">
+    <value>Chybný regulární výraz</value>
+  </data>
+  <data name="Views_Process_LoopDetected_Message" xml:space="preserve">
+    <value>Byl detekován potenciálně nekonečný cyklus. Chcete pokračovat?</value>
+  </data>
+  <data name="Views_Process_LoopDetected_Close" xml:space="preserve">
+    <value>Opustit proces</value>
+  </data>
+  <data name="Common_Continue" xml:space="preserve">
+    <value>Pokračovat</value>
+  </data>
+  <data name="Default_Header_Text1" xml:space="preserve">
+    <value>Text1</value>
+  </data>
+  <data name="Default_Header_Text2" xml:space="preserve">
+    <value>Text2</value>
+  </data>
+  <data name="Default_Header_Text3" xml:space="preserve">
+    <value>Text3</value>
+  </data>
+  <data name="Default_Header_Text4" xml:space="preserve">
+    <value>Text4</value>
+  </data>
+  <data name="Default_Header_Text5" xml:space="preserve">
+    <value>Text5</value>
+  </data>
+  <data name="Default_Header_Text6" xml:space="preserve">
+    <value>Text6</value>
+  </data>
+  <data name="Default_Header_Int1" xml:space="preserve">
+    <value>Int1</value>
+  </data>
+  <data name="Default_Header_Decimal1" xml:space="preserve">
+    <value>Decimal1</value>
+  </data>
+  <data name="Default_Header_DateTime1" xml:space="preserve">
+    <value>DateTime1</value>
+  </data>
+  <data name="Default_Header_DateTime2" xml:space="preserve">
+    <value>DateTime2</value>
+  </data>
+  <data name="Default_Selection_Text1" xml:space="preserve">
+    <value>Text1</value>
+  </data>
+  <data name="Default_Selection_Text2" xml:space="preserve">
+    <value>Text2</value>
+  </data>
+  <data name="Default_Selection_Text3" xml:space="preserve">
+    <value>Text3</value>
+  </data>
+  <data name="Default_Selection_Text4" xml:space="preserve">
+    <value>Text4</value>
+  </data>
+  <data name="Default_Selection_Text5" xml:space="preserve">
+    <value>Text5</value>
+  </data>
+  <data name="Default_Selection_Text6" xml:space="preserve">
+    <value>Text6</value>
+  </data>
+  <data name="Default_Selection_Int1" xml:space="preserve">
+    <value>Int1</value>
+  </data>
+  <data name="Default_Selection_Int2" xml:space="preserve">
+    <value>Int2</value>
+  </data>
+  <data name="Default_Selection_Decimal1" xml:space="preserve">
+    <value>Decimal1</value>
+  </data>
+  <data name="Default_Selection_Decimal2" xml:space="preserve">
+    <value>Decimal2</value>
+  </data>
+  <data name="Default_Selection_DateTime1" xml:space="preserve">
+    <value>DateTime1</value>
+  </data>
+  <data name="Default_Selection_DateTime2" xml:space="preserve">
+    <value>DateTime2</value>
+  </data>
+  <data name="Default_Header_Decimal2" xml:space="preserve">
+    <value>Decimal2</value>
+  </data>
+  <data name="Default_Header_Int2" xml:space="preserve">
+    <value>Int2</value>
+  </data>
+  <data name="Default_Selection_Int3" xml:space="preserve">
+    <value>Int3</value>
+  </data>
+  <data name="Default_Selection_Int4" xml:space="preserve">
+    <value>Int4</value>
+  </data>
+  <data name="Default_Header_Id" xml:space="preserve">
+    <value>Id</value>
+  </data>
+  <data name="Default_Selection_Id" xml:space="preserve">
+    <value>Id</value>
+  </data>
+  <data name="Dialog_ExitActionError_Message" xml:space="preserve">
+    <value>Výstupní akce '{0}' skončila s chybou</value>
+  </data>
+  <data name="Views_SelectionItems_Empty" xml:space="preserve">
+    <value>Žádné položky</value>
+  </data>
+  <data name="Views_Menu_Toast_SuccessfulDataPrune" xml:space="preserve">
+    <value>Data úspěšně smazána</value>
+  </data>
+  <data name="Views_Process_Engine_Paused" xml:space="preserve">
+    <value>[POZASTAVENO]</value>
+  </data>
+  <data name="ValidatorTypes_Length" xml:space="preserve">
+    <value>Délka vstupu</value>
+  </data>
+  <data name="ValidatorTypes_Regex" xml:space="preserve">
+    <value>Regulární výraz</value>
+  </data>
+  <data name="ValidatorTypes_MaxIntValue" xml:space="preserve">
+    <value>Maximální hodnota</value>
+  </data>
+  <data name="Views_Process_BusyText_LoadingProcesses" xml:space="preserve">
+    <value>Procesy se připravují</value>
+  </data>
+  <data name="Views_Menu_Toast_NotingToExport" xml:space="preserve">
+    <value>Nic není třeba exportovat</value>
+  </data>
+  <data name="Views_Process_LoopDetected_Stop" xml:space="preserve">
+    <value>STOP</value>
+  </data>
+  <data name="Views_Process_LoopDetected_Title" xml:space="preserve">
+    <value>Možná nekonečná smyčka</value>
+  </data>
+  <data name="Views_SelectDataModal_Title" xml:space="preserve">
+    <value>Vyber data z více možností</value>
+  </data>
+  <data name="Common_Yes" xml:space="preserve">
+    <value>Ano</value>
+  </data>
+  <data name="Common_No" xml:space="preserve">
+    <value>Ne</value>
+  </data>
+  <data name="Views_Settings_SignalRHubConnection_Lable" xml:space="preserve">
+    <value>Online synchronizace</value>
+  </data>
+  <data name="SignalR_ProcessUpdated_Message" xml:space="preserve">
+    <value>Proces {0} aktualizován</value>
+  </data>
+  <data name="SignalR_GlobalDataDefinitionUpdated_Message" xml:space="preserve">
+    <value>Definice globálních dat aktualizována</value>
+  </data>
+  <data name="Views_Process_UpdatedProcessAvailabel_Title" xml:space="preserve">
+    <value>Dostupný aktualizovaný proces</value>
+  </data>
+  <data name="Views_Process_UpdatedProcessAvailabel_Message" xml:space="preserve">
+    <value>Chcete proces restartovat a použít novou verzi?</value>
+  </data>
+  <data name="SignalR_DataUpdated_Message" xml:space="preserve">
+    <value>Data aktualizována</value>
+  </data>
+  <data name="SignalR_GlobalDataUpdated_Message" xml:space="preserve">
+    <value>Globální data aktualizována</value>
+  </data>
+  <data name="Views_Process_ProcessDeleted_Title" xml:space="preserve">
+    <value>Proces smazán</value>
+  </data>
+  <data name="Views_Process_ProcessDeleted_Message" xml:space="preserve">
+    <value>Chcete aktuální proces opustit?</value>
+  </data>
+  <data name="Dialog_Error_Missing_Link_Error" xml:space="preserve">
+    <value>Obraťte se na administrátora, aby přidal chybějící přechodový link z uzlu {0}</value>
+  </data>
+</root>
